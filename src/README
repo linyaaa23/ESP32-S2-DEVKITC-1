@@ -1,0 +1,28 @@
+# ESP32-S2 RGB LED Control Project
+
+This project demonstrates remote control of an RGB LED using an ESP32-S2-DEVKITC-1 board via TCP/UDP communication. The LED is controlled through a single GPIO pin (GPIO18) using JSON-formatted commands.
+
+## Hardware Setup
+- **Board**: ESP32-S2-DEVKITC-1
+- **RGB LED**: Connected to GPIO18
+- **Wiring**:
+  - LED VCC → 3.3V
+  - LED GND → GND
+  - LED Data → GPIO18
+- **Resistor**: 220Ω resistor in series with data line (recommended)
+
+## Software Configuration
+- **PlatformIO Board**: `esp32-s2-saola-1` (selected as closest match to DEVKITC-1)
+- **Required Libraries**: 
+  - `ArduinoJson` (for JSON parsing)
+  - `Adafruit_NeoPixel` (for RGB LED control)
+- **PlatformIO Configuration** (`platformio.ini`):
+  ```ini
+  [env:esp32-s2-saola-1]
+  platform = espressif32
+  board = esp32-s2-saola-1
+  framework = arduino
+  monitor_speed = 115200
+  lib_deps = 
+      adafruit/Adafruit NeoPixel@^1.11.0
+      bblanchon/ArduinoJson@^6.19.4
